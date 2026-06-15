@@ -1,0 +1,26 @@
+<template>
+    <template if:true={students}>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={students} for:item="student">
+                    <tr key={student.Id}>
+                        <td>{student.Name}</td>
+                        <td>{student.Email__c}</td>
+                        <td>{student.Phone__c}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </template>
+
+    <template if:true={error}>
+        <p style="color:red">{error}</p>
+    </template>
+</template>
